@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172c27">
+  <title>WORKSPACE — бронирование коворкинга</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="WORKSPACE — на главную"><span class="brand-mark">W</span><span>WORK<span class="brand-light">SPACE</span></span></a>
+    <nav aria-label="Основная навигация">
+      <a href="#booking">Рабочие места</a>
+      <a href="#my-bookings">Мои брони <span id="booking-count" class="nav-count">0</span></a>
+    </nav>
+    <span class="topbar-note"><span class="online-dot"></span> Пространство открыто</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">РАБОТАЙ В СВОЁМ РИТМЕ</p>
+        <h1>Твоё место<br>для <em>больших идей.</em></h1>
+        <p class="hero-text">Выбери удобное рабочее место, забронируй время и сосредоточься на главном. Всё необходимое для продуктивного дня уже здесь.</p>
+        <a class="primary-link" href="#booking">Выбрать место <span>↘</span></a>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Светлый современный интерьер коворкинга">
+        <div class="visual-window"><div class="window-sun"></div><div class="window-building"></div></div>
+        <div class="visual-desk"><div class="desk-screen"></div><div class="desk-leg"></div></div>
+        <div class="visual-plant"><i></i><i></i><i></i><b></b></div>
+        <div class="visual-caption"><span>01 / 08</span><span>YOUR SPACE TO CREATE</span></div>
+      </div>
+      <div class="hero-foot"><span>САНКТ-ПЕТЕРБУРГ · ЦЕНТР</span><span>ПРОСТРАНСТВО ДЛЯ РАБОТЫ И ИДЕЙ</span></div>
+    </section>
+
+    <section class="booking-section section-wrap" id="booking">
+      <div class="section-heading">
+        <div><p class="eyebrow">НАЙДИ СВОЁ МЕСТО</p><h2>Выбери рабочее место</h2></div>
+        <p class="section-description">Нажми на свободный стол на схеме или выбери его в списке.</p>
+      </div>
+
+      <div class="filters panel">
+        <label>Тип рабочего места
+          <select id="type-filter"><option value="all">Все типы</option><option value="Стандарт">Стандарт</option><option value="Комфорт">Комфорт</option><option value="У окна">У окна</option></select>
+        </label>
+        <label>Максимальная цена за час
+          <select id="price-filter"><option value="all">Любая цена</option><option value="150">До 150 ₽</option><option value="200">До 200 ₽</option><option value="250">До 250 ₽</option></select>
+        </label>
+        <button id="reset-filters" class="text-button" type="button">Сбросить фильтры ↺</button>
+      </div>
+
+      <div class="workspace-grid">
+        <section class="map-panel panel" aria-labelledby="map-title">
+          <div class="panel-heading"><div><p class="eyebrow">ПЛАН ПОМЕЩЕНИЯ</p><h3 id="map-title">Зал коворкинга</h3></div><span class="floor-label">ЭТАЖ 01</span></div>
+          <div class="floor-plan" id="floor-plan" aria-label="Интерактивная схема рабочих мест">
+            <div class="plan-window">ОКНА</div><div class="plan-zone zone-focus">ТИХАЯ ЗОНА</div><div class="plan-zone zone-lounge">ОБЩАЯ ЗОНА</div>
+            <div class="plan-table table-one"></div><div class="plan-table table-two"></div><div class="plan-sofa"></div><div class="plan-plant plant-one">✳</div><div class="plan-plant plant-two">✳</div>
+          </div>
+          <div class="legend"><span><i class="legend-dot available"></i> Свободно</span><span><i class="legend-dot selected"></i> Выбрано</span><span><i class="legend-dot occupied"></i> Занято</span></div>
+        </section>
+
+        <section class="places-panel panel" aria-labelledby="places-title">
+          <div class="panel-heading"><div><p class="eyebrow">ДОСТУПНЫЕ ВАРИАНТЫ</p><h3 id="places-title">Рабочие места</h3></div><span id="places-total" class="result-count">8 мест</span></div>
+          <div id="places-list" class="places-list"></div>
+          <p id="empty-list" class="empty-state" hidden>По заданным фильтрам мест не найдено. Измени условия поиска.</p>
+        </section>
+      </div>
+
+      <section class="booking-card panel" id="booking-card" aria-labelledby="card-title">
+        <div class="booking-card-intro"><p class="eyebrow">ВАША БРОНЬ</p><h3 id="card-title">Сначала выбери место</h3><p id="card-description">Выбери свободный стол на плане или в списке, чтобы увидеть подробности и оформить бронирование.</p><div id="selected-tags" class="selected-tags"></div></div>
+        <form id="booking-form" class="booking-form" novalidate>
+          <label>Количество часов
+            <input id="hours" type="number" min="1" max="12" step="1" value="2" inputmode="numeric">
+            <small id="hours-error" class="field-error" aria-live="polite"></small>
+          </label>
+          <div class="price-summary"><span>Итого к оплате</span><strong id="total-price">— ₽</strong><small>Оплата не производится — учебное бронирование</small></div>
+          <button class="confirm-button" id="confirm-booking" type="submit" disabled>Забронировать место <span>→</span></button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section class="my-bookings-section" id="my-bookings">
+      <div class="section-wrap">
+        <div class="section-heading"><div><p class="eyebrow">ВАШИ ПЛАНЫ</p><h2>Мои бронирования</h2></div><p class="section-description">Здесь хранятся подтверждённые вами брони.</p></div>
+        <div id="my-bookings-list" class="my-bookings-list"><div class="no-bookings panel">Пока нет бронирований. Выбери рабочее место и оформи первую бронь.</div></div>
+        <p class="demo-note">Учебное демо: бронирования сохраняются только в этом браузере. Реальная оплата и бронирование не выполняются.</p>
+        <button id="reset-demo" class="reset-demo" type="button">Сбросить демо-данные</button>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#top">
+    <span class="brand-mark">W</span><span>WORK<span class="brand-light">SPACE</span></span></a><span>МЕСТО, ГДЕ РОЖДАЮТСЯ ИДЕИ</span>
+    <span>&COPY; 2026 DARIA EGOROVA</span>
+  </footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
